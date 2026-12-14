@@ -47,13 +47,13 @@ gen_registers : for i in 1 to 31 generate
    mux2_inputs(i) <= reg_outputs(i);
 end generate gen_registers;
 
-   mux1 : MUX 
+   mux1 : MUX32 
    port map (
     read_sel => read_sel1,
     inputs => mux1_inputs,
     data => data1
    );
-   mux2 : MUX 
+   mux2 : MUX32 
    port map (
     read_sel => read_sel2,
     inputs => mux2_inputs,

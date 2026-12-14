@@ -1,7 +1,7 @@
 library IEEE;
 use IEEE.STD_LOGIC_1164.ALL;
 use ieee.numeric_std.all;
-use work.NPC_Package.all;
+use work.RF_Package.all;
 
 entity MUX32 is
     port(

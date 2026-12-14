@@ -24,7 +24,7 @@ package RF_Package is
             );
     end component;
 
-    component MUX is 
+    component MUX32 is 
             port(
                 read_sel : in STD_LOGIC_VECTOR (4 downto 0);
                 inputs : in mux_input_array;
