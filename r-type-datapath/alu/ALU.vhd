@@ -31,6 +31,6 @@ begin
                     (others => '0');
 
     dataout <= result;
-    zflag   <= '1' when result = x"00000000" else '0';
+    zflag   <= '1' when result = x"00000000" else '0'; 
 
 end behavioral;

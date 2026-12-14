@@ -26,11 +26,11 @@ begin
     begin
     
     if (Opcode = "000000") or (Opcode = "100011") or (Opcode = "101011") or (Opcode = "000100") or(Opcode = "000010") or(Opcode = "001000") then
-        RegDst <= not Opcode(5) and not Opcode(3);
+    RegDst <= not Opcode(5) and not Opcode(3);
     ALUSrc <= Opcode(5) or Opcode(3);
     MemtoReg <= Opcode(5);
     RegWrite <= (not Opcode(1) and not Opcode(2))
-         or (Opcode(0) and not Opcode(3));
+    or (Opcode(0) and not Opcode(3));
     MemWrite <= Opcode(3) and Opcode(5);
     MemRead<=Opcode(5) and (not Opcode(3));  
     Branch<= Opcode(2);
