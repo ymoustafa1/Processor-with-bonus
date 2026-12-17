@@ -48,6 +48,15 @@ begin
                     Funct = "101010" then
                     ALUOperation <= "0111"; -- slt
                     ALUValid <= '1';
+                -- bonus 
+                elsif 
+                    Funct = "110000" then
+                    ALUOperation <= "0010"; -- lwr
+                    ALUValid <= '1';
+                elsif
+                    Funct = "001001" then
+                    ALUOperation <= "0010"; -- jalr
+                    ALUValid <= '1';
                 else 
                     ALUOperation <= "0010"; -- add is the defaault operation for invalid funct
                     ALUValid <= '0';

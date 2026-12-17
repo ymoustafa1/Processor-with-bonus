@@ -26,7 +26,6 @@ architecture behaviour of NextPC is
 begin
 
     mux1_sel <= Branch and Zero;
-
     PCReg: D_PCReg_32
     generic map (n => 32)
         port map(
