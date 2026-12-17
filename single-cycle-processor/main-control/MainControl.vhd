@@ -29,11 +29,8 @@ begin
     RegDst <= not Opcode(5) and not Opcode(3);
     ALUSrc <= Opcode(5) or Opcode(3);
     MemtoReg <= Opcode(5);
-    RegWrite <= ((not Opcode(5)) and (not Opcode(4)) and (not Opcode(3)) and (not Opcode(2)) and (not Opcode(1)) and (not Opcode(0)))
-            or
-            (Opcode(5) and (not Opcode(4)) and (not Opcode(3)) and (not Opcode(2)) and Opcode(1) and Opcode(0))
-            or
-            ((not Opcode(5)) and (not Opcode(4)) and Opcode(3) and (not Opcode(2)) and (not Opcode(1)) and (not Opcode(0)));
+    RegWrite <= (not Opcode(1) and not Opcode(2))
+         or (Opcode(0) and not Opcode(3));
     MemWrite <= Opcode(3) and Opcode(5);
     MemRead<=Opcode(5) and (not Opcode(3));  
     Branch<= Opcode(2);
