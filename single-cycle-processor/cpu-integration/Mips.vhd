@@ -13,6 +13,7 @@ entity Mips is
         pc : out STD_LOGIC_VECTOR(31 downto 0);
         mem_write : out STD_LOGIC;
         mem_read : out STD_LOGIC
+
     );
 end entity;
 
@@ -37,6 +38,8 @@ architecture Behavioral of Mips is
     signal RsValue : STD_LOGIC_VECTOR(31 downto 0);
     signal RtValue : STD_LOGIC_VECTOR(31 downto 0);
     signal memread_raw : STD_LOGIC;
+    signal pc_plus4_wire : std_logic_vector(31 downto 0);
+    
 
 
     
@@ -99,7 +102,10 @@ end process;
             ReadData => ReadData,
             WriteData => WriteData,
             ALUOut => ALUOut,
-            Zero => zero
+            PCPlus4 => pc_plus4_wire,
+            Zero => zero,
+            RsValue => RsValue,
+            RtValue => RtValue
         );
 
     npc : entity work.NextPC
@@ -110,7 +116,12 @@ end process;
             Branch => branch,
             Zero => zero,
             Instr => instr,
-            PC => pc
+            PC => pc,
+            PCPlus4_Out => pc_plus4_wire,
+            Read_Data => ReadData,
+            rsvalue => RsValue,
+            rtvalue => RtValue
+
         );
 
         end behavioral;
